@@ -1,3 +1,21 @@
 <strings>
     <string id="AppName">Anneaux</string>
+    <string id="tObjCal">Objectif calories actives (kcal)</string>
+    <string id="tObjPas">Objectif de pas (0 = objectif Garmin)</string>
+    <string id="tObjMin">Objectif minutes intensives / jour (0 = Garmin)</string>
+    <string id="tCoulCal">Couleur anneau calories</string>
+    <string id="tCoulPas">Couleur anneau pas</string>
+    <string id="tCoulMin">Couleur anneau minutes</string>
+    <string id="tCoulHeure">Couleur de l&apos;heure</string>
+    <string id="tCoulTexte">Couleur batterie et date</string>
+    <string id="cOrange">Orange</string>
+    <string id="cRouge">Rouge</string>
+    <string id="cRose">Rose</string>
+    <string id="cJaune">Jaune</string>
+    <string id="cVert">Vert</string>
+    <string id="cCyan">Cyan</string>
+    <string id="cBleu">Bleu</string>
+    <string id="cViolet">Violet</string>
+    <string id="cBlanc">Blanc</string>
+    <string id="cGris">Gris</string>
 </strings>

@@ -1,0 +1,81 @@
+<settings>
+    <setting propertyKey="@Properties.objCal" title="@Strings.tObjCal">
+        <settingConfig type="numeric" min="50" max="3000" />
+    </setting>
+    <setting propertyKey="@Properties.objPas" title="@Strings.tObjPas">
+        <settingConfig type="numeric" min="0" max="100000" />
+    </setting>
+    <setting propertyKey="@Properties.objMin" title="@Strings.tObjMin">
+        <settingConfig type="numeric" min="0" max="600" />
+    </setting>
+    <setting propertyKey="@Properties.coulCal" title="@Strings.tCoulCal">
+        <settingConfig type="list">
+            <listEntry value="16742912">@Strings.cOrange</listEntry>
+            <listEntry value="16723285">@Strings.cRouge</listEntry>
+            <listEntry value="16736162">@Strings.cRose</listEntry>
+            <listEntry value="16766474">@Strings.cJaune</listEntry>
+            <listEntry value="8191823">@Strings.cVert</listEntry>
+            <listEntry value="2282478">@Strings.cCyan</listEntry>
+            <listEntry value="3900150">@Strings.cBleu</listEntry>
+            <listEntry value="11824383">@Strings.cViolet</listEntry>
+            <listEntry value="16777215">@Strings.cBlanc</listEntry>
+            <listEntry value="10265519">@Strings.cGris</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.coulPas" title="@Strings.tCoulPas">
+        <settingConfig type="list">
+            <listEntry value="16742912">@Strings.cOrange</listEntry>
+            <listEntry value="16723285">@Strings.cRouge</listEntry>
+            <listEntry value="16736162">@Strings.cRose</listEntry>
+            <listEntry value="16766474">@Strings.cJaune</listEntry>
+            <listEntry value="8191823">@Strings.cVert</listEntry>
+            <listEntry value="2282478">@Strings.cCyan</listEntry>
+            <listEntry value="3900150">@Strings.cBleu</listEntry>
+            <listEntry value="11824383">@Strings.cViolet</listEntry>
+            <listEntry value="16777215">@Strings.cBlanc</listEntry>
+            <listEntry value="10265519">@Strings.cGris</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.coulMin" title="@Strings.tCoulMin">
+        <settingConfig type="list">
+            <listEntry value="16742912">@Strings.cOrange</listEntry>
+            <listEntry value="16723285">@Strings.cRouge</listEntry>
+            <listEntry value="16736162">@Strings.cRose</listEntry>
+            <listEntry value="16766474">@Strings.cJaune</listEntry>
+            <listEntry value="8191823">@Strings.cVert</listEntry>
+            <listEntry value="2282478">@Strings.cCyan</listEntry>
+            <listEntry value="3900150">@Strings.cBleu</listEntry>
+            <listEntry value="11824383">@Strings.cViolet</listEntry>
+            <listEntry value="16777215">@Strings.cBlanc</listEntry>
+            <listEntry value="10265519">@Strings.cGris</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.coulHeure" title="@Strings.tCoulHeure">
+        <settingConfig type="list">
+            <listEntry value="16742912">@Strings.cOrange</listEntry>
+            <listEntry value="16723285">@Strings.cRouge</listEntry>
+            <listEntry value="16736162">@Strings.cRose</listEntry>
+            <listEntry value="16766474">@Strings.cJaune</listEntry>
+            <listEntry value="8191823">@Strings.cVert</listEntry>
+            <listEntry value="2282478">@Strings.cCyan</listEntry>
+            <listEntry value="3900150">@Strings.cBleu</listEntry>
+            <listEntry value="11824383">@Strings.cViolet</listEntry>
+            <listEntry value="16777215">@Strings.cBlanc</listEntry>
+            <listEntry value="10265519">@Strings.cGris</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.coulTexte" title="@Strings.tCoulTexte">
+        <settingConfig type="list">
+            <listEntry value="16742912">@Strings.cOrange</listEntry>
+            <listEntry value="16723285">@Strings.cRouge</listEntry>
+            <listEntry value="16736162">@Strings.cRose</listEntry>
+            <listEntry value="16766474">@Strings.cJaune</listEntry>
+            <listEntry value="8191823">@Strings.cVert</listEntry>
+            <listEntry value="2282478">@Strings.cCyan</listEntry>
+            <listEntry value="3900150">@Strings.cBleu</listEntry>
+            <listEntry value="11824383">@Strings.cViolet</listEntry>
+            <listEntry value="16777215">@Strings.cBlanc</listEntry>
+            <listEntry value="10265519">@Strings.cGris</listEntry>
+        </settingConfig>
+    </setting>
+</settings>

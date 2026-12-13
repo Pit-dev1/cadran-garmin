@@ -1,0 +1,10 @@
+<properties>
+    <property id="objCal" type="number">500</property>
+    <property id="objPas" type="number">0</property>
+    <property id="objMin" type="number">0</property>
+    <property id="coulCal" type="number">16742912</property>
+    <property id="coulPas" type="number">11824383</property>
+    <property id="coulMin" type="number">2282478</property>
+    <property id="coulHeure" type="number">16777215</property>
+    <property id="coulTexte" type="number">16777215</property>
+</properties>

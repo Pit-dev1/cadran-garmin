@@ -3,6 +3,7 @@
 // (calories actives, pas, minutes intensives) et la date.
 
 import Toybox.ActivityMonitor;
+import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.System;
@@ -11,16 +12,18 @@ import Toybox.Time.Gregorian;
 import Toybox.UserProfile;
 import Toybox.WatchUi;
 
-// ---------- Réglages à modifier si besoin ----------
-const OBJECTIF_CALORIES = 500;      // objectif de calories actives (kcal)
+// Les réglages (objectifs, couleurs) se changent dans l'appli Connect IQ :
+// voir resources/settings/. Valeurs par défaut dans properties.xml.
 
-const COUL_CAL      = 0xFF7A00;     // anneau extérieur : calories (orange)
-const COUL_CAL_FOND = 0x3D1D00;
-const COUL_PAS      = 0xB46CFF;     // anneau du milieu : pas (violet)
-const COUL_PAS_FOND = 0x2B1A40;
-const COUL_MIN      = 0x22D3EE;     // anneau intérieur : minutes intensives (cyan)
-const COUL_MIN_FOND = 0x0A3238;
-// ---------------------------------------------------
+function reglage(cle as String, defaut as Number) as Number {
+    var v = Application.Properties.getValue(cle);
+    return (v instanceof Number) ? v : defaut;
+}
+
+// Version sombre d'une couleur, pour le fond des anneaux
+function assombrir(c as Number) as Number {
+    return ((((c >> 16) & 0xFF) / 4) << 16) | ((((c >> 8) & 0xFF) / 4) << 8) | ((c & 0xFF) / 4);
+}
 
 class AnneauxView extends WatchUi.WatchFace {
 
@@ -82,7 +85,7 @@ class AnneauxView extends WatchUi.WatchFace {
         dc.setColor(pct > 20 ? 0x3DDC84 : 0xFF3B30, Graphics.COLOR_TRANSPARENT);
         dc.fillRectangle(x0 + 3, y - hIcone / 2 + 3, remplissage, hIcone - 6);
 
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(reglage("coulTexte", 0xFFFFFF), Graphics.COLOR_TRANSPARENT);
         dc.drawText(x0 + lIcone + 4 + 8, y, police, txt,
             Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
     }
@@ -98,7 +101,7 @@ class AnneauxView extends WatchUi.WatchFace {
         if (dc.getTextWidthInPixels(txt, police) > w * 0.86) {
             police = Graphics.FONT_NUMBER_MILD;
         }
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(reglage("coulHeure", 0xFFFFFF), Graphics.COLOR_TRANSPARENT);
         dc.drawText(w / 2, (h * 0.27).toNumber(), police, txt,
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
@@ -108,17 +111,30 @@ class AnneauxView extends WatchUi.WatchFace {
         var info = ActivityMonitor.getInfo();
 
         var pas = (info.steps != null) ? info.steps as Number : 0;
-        var objPas = (info.stepGoal != null && info.stepGoal > 0) ? info.stepGoal as Number : 10000;
+        var objPas = reglage("objPas", 0);
+        if (objPas <= 0) {
+            objPas = (info.stepGoal != null && info.stepGoal > 0) ? info.stepGoal as Number : 10000;
+        }
 
         var minutes = 0;
         if (info.activeMinutesDay != null) {
             minutes = info.activeMinutesDay.total;
         }
         // Garmin fixe un objectif hebdomadaire : on le ramène à la journée
-        var objMin = 21;
-        if (info.activeMinutesWeekGoal != null && info.activeMinutesWeekGoal > 0) {
-            objMin = (info.activeMinutesWeekGoal as Number) / 7;
+        var objMin = reglage("objMin", 0);
+        if (objMin <= 0) {
+            objMin = 21;
+            if (info.activeMinutesWeekGoal != null && info.activeMinutesWeekGoal > 0) {
+                objMin = (info.activeMinutesWeekGoal as Number) / 7;
+            }
         }
+        var objCal = reglage("objCal", 500);
+        if (objCal <= 0) {
+            objCal = 500;
+        }
+        var cCal = reglage("coulCal", 0xFF7A00);
+        var cPas = reglage("coulPas", 0xB46CFF);
+        var cMin = reglage("coulMin", 0x22D3EE);
 
         var cal = caloriesActives(info);
 
@@ -129,9 +145,9 @@ class AnneauxView extends WatchUi.WatchFace {
         var r2 = r1 - ep - 4;
         var r3 = r2 - ep - 4;
 
-        dessinerAnneau(dc, cx, cy, r1, ep, (cal == null ? 0 : cal).toFloat() / OBJECTIF_CALORIES, COUL_CAL, COUL_CAL_FOND);
-        dessinerAnneau(dc, cx, cy, r2, ep, pas.toFloat() / objPas, COUL_PAS, COUL_PAS_FOND);
-        dessinerAnneau(dc, cx, cy, r3, ep, minutes.toFloat() / objMin, COUL_MIN, COUL_MIN_FOND);
+        dessinerAnneau(dc, cx, cy, r1, ep, (cal == null ? 0 : cal).toFloat() / objCal, cCal, assombrir(cCal));
+        dessinerAnneau(dc, cx, cy, r2, ep, pas.toFloat() / objPas, cPas, assombrir(cPas));
+        dessinerAnneau(dc, cx, cy, r3, ep, minutes.toFloat() / objMin, cMin, assombrir(cMin));
 
         // Valeurs à droite des anneaux
         var x = (w * 0.57).toNumber();
@@ -139,11 +155,11 @@ class AnneauxView extends WatchUi.WatchFace {
         var police = Graphics.FONT_NUMBER_MILD;
         var just = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
 
-        dc.setColor(COUL_CAL, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(cCal, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x, cy - pasLigne, police, (cal == null) ? "--" : cal.toString(), just);
-        dc.setColor(COUL_PAS, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(cPas, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x, cy, police, pas.toString(), just);
-        dc.setColor(COUL_MIN, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(cMin, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x, cy + pasLigne, police, minutes.toString(), just);
     }
 
@@ -201,7 +217,7 @@ class AnneauxView extends WatchUi.WatchFace {
 
         dc.setColor(0x262626, Graphics.COLOR_TRANSPARENT);
         dc.fillRoundedRectangle((w - lt) / 2 - marge, y - ht / 2 - 4, lt + 2 * marge, ht + 8, (ht + 8) / 2);
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(reglage("coulTexte", 0xFFFFFF), Graphics.COLOR_TRANSPARENT);
         dc.drawText(w / 2, y, police, txt, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
