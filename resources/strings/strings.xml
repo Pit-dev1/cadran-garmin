@@ -18,4 +18,5 @@
     <string id="cViolet">Violet</string>
     <string id="cBlanc">Blanc</string>
     <string id="cGris">Gris</string>
+    <string id="tCalRepos">Calories de repos par jour (0 = calcul auto)</string>
 </strings>

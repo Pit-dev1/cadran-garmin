@@ -1,4 +1,7 @@
 <settings>
+    <setting propertyKey="@Properties.calRepos" title="@Strings.tCalRepos">
+        <settingConfig type="numeric" min="0" max="5000" />
+    </setting>
     <setting propertyKey="@Properties.objCal" title="@Strings.tObjCal">
         <settingConfig type="numeric" min="50" max="3000" />
     </setting>

@@ -190,16 +190,22 @@ class AnneauxView extends WatchUi.WatchFace {
         if (total == null) {
             return null;
         }
+        var t = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
+        var fraction = ((t.hour as Number) * 60 + (t.min as Number)) / 1440.0;
+        // Calories de repos sur 24 h saisies dans les réglages (0 = calcul automatique)
+        var repos = reglage("calRepos", 0);
+        if (repos > 0) {
+            var a = total - repos * fraction;
+            return (a > 0) ? a.toNumber() : 0;
+        }
         var p = UserProfile.getProfile();
         if (p.weight == null || p.height == null || p.birthYear == null) {
             return total;
         }
-        var t = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
         var age = (t.year as Number) - (p.birthYear as Number);
         // Métabolisme de repos sur 24 h, formule qui colle aux chiffres de Garmin
         var bmr = -6.116 * age + 7.628 * (p.height as Number) + 12.2 * ((p.weight as Numeric) / 1000.0);
         bmr += (p.gender == UserProfile.GENDER_MALE) ? 5.2 : -197.6;
-        var fraction = ((t.hour as Number) * 60 + (t.min as Number)) / 1440.0;
         var actif = total - bmr * fraction;
         return (actif > 0) ? actif.toNumber() : 0;
     }

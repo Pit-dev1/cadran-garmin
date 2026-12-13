@@ -1,4 +1,5 @@
 <properties>
+    <property id="calRepos" type="number">0</property>
     <property id="objCal" type="number">500</property>
     <property id="objPas" type="number">0</property>
     <property id="objMin" type="number">0</property>
