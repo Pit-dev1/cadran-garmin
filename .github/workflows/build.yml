@@ -39,7 +39,14 @@ jobs:
       - name: Clé développeur
         env:
           DEVELOPER_KEY_B64: ${{ secrets.DEVELOPER_KEY_B64 }}
-        run: echo "$DEVELOPER_KEY_B64" | base64 -d > developer_key.der
+        run: |
+          if [ -n "$DEVELOPER_KEY_B64" ]; then
+            echo "$DEVELOPER_KEY_B64" | base64 -d > developer_key.der
+          else
+            echo "::warning::Secret DEVELOPER_KEY_B64 absent : clé temporaire générée"
+            openssl genrsa -out key.pem 4096
+            openssl pkcs8 -topk8 -inform PEM -outform DER -in key.pem -out developer_key.der -nocrypt
+          fi
 
       - name: Compiler
         run: |
