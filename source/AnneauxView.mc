@@ -184,7 +184,7 @@ class AnneauxView extends WatchUi.WatchFace {
         dc.drawArc(x, y, r, Graphics.ARC_CLOCKWISE, 90, 90 - angle);
     }
 
-    // Calories actives = calories totales - métabolisme de base écoulé depuis minuit
+    // Calories actives = calories totales - calories de repos écoulées depuis minuit
     private function caloriesActives(info as ActivityMonitor.Info) as Number? {
         var total = info.calories;
         if (total == null) {
@@ -196,8 +196,9 @@ class AnneauxView extends WatchUi.WatchFace {
         }
         var t = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
         var age = (t.year as Number) - (p.birthYear as Number);
-        var bmr = 10.0 * ((p.weight as Numeric) / 1000.0) + 6.25 * (p.height as Number) - 5.0 * age;
-        bmr += (p.gender == UserProfile.GENDER_MALE) ? 5.0 : -161.0;
+        // Métabolisme de repos sur 24 h, formule qui colle aux chiffres de Garmin
+        var bmr = -6.116 * age + 7.628 * (p.height as Number) + 12.2 * ((p.weight as Numeric) / 1000.0);
+        bmr += (p.gender == UserProfile.GENDER_MALE) ? 5.2 : -197.6;
         var fraction = ((t.hour as Number) * 60 + (t.min as Number)) / 1440.0;
         var actif = total - bmr * fraction;
         return (actif > 0) ? actif.toNumber() : 0;

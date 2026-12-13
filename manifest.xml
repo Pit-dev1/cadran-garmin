@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
-    <iq:application id="a488702c08ea4f2d93e8265d1c2c6ba6" type="watchface" name="@Strings.AppName" entry="AnneauxApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.3.0" version="1.1.0">
+    <iq:application id="a488702c08ea4f2d93e8265d1c2c6ba6" type="watchface" name="@Strings.AppName" entry="AnneauxApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.3.0" version="1.1.1">
         <iq:products>
             <iq:product id="vivoactive6"/>
         </iq:products>
