@@ -52,11 +52,14 @@ jobs:
         run: |
           monkeyc -f monkey.jungle -d vivoactive6 -y developer_key.der -o Anneaux.prg -w
           monkeyc -f monkey.jungle -e -r -y developer_key.der -o Anneaux.iq -w
+          # Version store public : même code, autre identifiant d'application
+          sed -i 's/a488702c08ea4f2d93e8265d1c2c6ba6/f1fbfadc76c8486298b0a0c00ff104b5/' manifest.xml
+          monkeyc -f monkey.jungle -e -r -y developer_key.der -o Anneaux-store.iq -w
 
       - name: Publier le fichier .iq
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "build-${{ github.run_number }}" Anneaux.iq Anneaux.prg \
+          gh release create "build-${{ github.run_number }}" Anneaux.iq Anneaux-store.iq Anneaux.prg \
             --title "Cadran Anneaux - build ${{ github.run_number }}" \
-            --notes "Compilé automatiquement. Fichier à envoyer sur le site développeur Garmin : Anneaux.iq"
+            --notes "Anneaux.iq = ta bêta privée. Anneaux-store.iq = version publique du store Connect IQ."
