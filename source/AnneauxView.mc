@@ -6,6 +6,7 @@ import Toybox.ActivityMonitor;
 import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
+import Toybox.Math;
 import Toybox.System;
 import Toybox.Time;
 import Toybox.Time.Gregorian;
@@ -18,6 +19,17 @@ import Toybox.WatchUi;
 function reglage(cle as String, defaut as Number) as Number {
     var v = Application.Properties.getValue(cle);
     return (v instanceof Number) ? v : defaut;
+}
+
+// Version claire d'une couleur, pour le tour qui se superpose
+function eclaircir(c as Number) as Number {
+    var rr = (c >> 16) & 0xFF;
+    var gg = (c >> 8) & 0xFF;
+    var bb = c & 0xFF;
+    rr = rr + (255 - rr) * 35 / 100;
+    gg = gg + (255 - gg) * 35 / 100;
+    bb = bb + (255 - bb) * 35 / 100;
+    return (rr << 16) | (gg << 8) | bb;
 }
 
 // Version sombre d'une couleur, pour le fond des anneaux
@@ -165,23 +177,53 @@ class AnneauxView extends WatchUi.WatchFace {
 
     private function dessinerAnneau(dc as Dc, x as Number, y as Number, r as Number, ep as Number,
                                     prog as Float, coul as Number, fond as Number) as Void {
+        var rayonBout = ep / 2;
+        // Fond de l'anneau
         dc.setPenWidth(ep);
         dc.setColor(fond, Graphics.COLOR_TRANSPARENT);
         dc.drawCircle(x, y, r);
         if (prog <= 0.0) {
             return;
         }
-        dc.setColor(coul, Graphics.COLOR_TRANSPARENT);
-        if (prog >= 1.0) {
-            dc.drawCircle(x, y, r);
+
+        if (prog < 1.0) {
+            // Premier tour : arc + bouts arrondis
+            var angle = 360.0 * prog;
+            if (angle < 3.0) {
+                angle = 3.0;
+            }
+            dc.setColor(coul, Graphics.COLOR_TRANSPARENT);
+            dc.drawArc(x, y, r, Graphics.ARC_CLOCKWISE, 90, 90 - angle);
+            boutRond(dc, x, y, r, 0.0, rayonBout, coul);
+            boutRond(dc, x, y, r, angle, rayonBout, coul);
             return;
         }
-        var angle = 360.0 * prog;
-        if (angle < 3.0) {
-            angle = 3.0;
+
+        // Objectif atteint : anneau plein, puis le tour suivant se superpose
+        dc.setColor(coul, Graphics.COLOR_TRANSPARENT);
+        dc.drawCircle(x, y, r);
+        var reste = prog - prog.toNumber();
+        var angle2 = 360.0 * reste;
+        if (angle2 < 12.0) {
+            angle2 = 12.0;   // garde le bout visible pile à 100 %, 200 %...
         }
-        // Départ en haut (90°), sens des aiguilles d'une montre
-        dc.drawArc(x, y, r, Graphics.ARC_CLOCKWISE, 90, 90 - angle);
+        var clair = eclaircir(coul);
+        dc.setColor(clair, Graphics.COLOR_TRANSPARENT);
+        dc.drawArc(x, y, r, Graphics.ARC_CLOCKWISE, 90, 90 - angle2);
+        boutRond(dc, x, y, r, 0.0, rayonBout, clair);
+        // Ombre sous le bout pour l'effet de superposition
+        boutRond(dc, x, y, r, angle2 + 4.0, rayonBout + 1, 0x000000);
+        boutRond(dc, x, y, r, angle2, rayonBout, clair);
+    }
+
+    // Disque au bout d'un arc ; angle en degrés depuis midi, sens horaire
+    private function boutRond(dc as Dc, x as Number, y as Number, r as Number, angle as Float,
+                              rayon as Number, coul as Number) as Void {
+        var rad = angle * Math.PI / 180.0;
+        var bx = x + r * Math.sin(rad);
+        var by = y - r * Math.cos(rad);
+        dc.setColor(coul, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(bx.toNumber(), by.toNumber(), rayon);
     }
 
     // Calories actives = calories totales - calories de repos écoulées depuis minuit
